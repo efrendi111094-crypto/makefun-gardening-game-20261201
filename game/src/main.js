@@ -4,7 +4,7 @@
 // ?seed=<n> picks the world's seed (the default is the bounty date).
 import { CANVAS_H, CANVAS_W } from './config.js';
 import { loadGame, newGame, saveGame } from './state.js';
-import { endDay } from './world.js';
+import { endDay, refreshQuests } from './world.js';
 import { render } from './render.js';
 import { handleClick, handleKey, installPlaytestApi } from './input.js';
 import { stageShot } from './shots.js';
@@ -26,6 +26,8 @@ if (shotName) {
   state = loadGame() || newGame(seed);
   state.started = false; // the title screen shows until the gardener clicks in
   if (state.day === undefined) state = newGame(seed);
+  // A fresh garden always opens with three villager orders waiting.
+  if (!Array.isArray(state.quests) || state.quests.length === 0) refreshQuests(state);
 }
 // The gardener stands on the first bed, ready to work.
 if (!state.gardener) state.gardener = { x: 196 + 48, y: 92 + 61, tx: 196 + 48, ty: 92 + 61 };
